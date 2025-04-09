@@ -24,6 +24,11 @@ class Admin::StudentsController < ApplicationController
       redirect_to admin_group_students_path(@group), notice: 'Student removed from group.'
     end
   
+
+
+
+
+    
     private
   
     def set_group

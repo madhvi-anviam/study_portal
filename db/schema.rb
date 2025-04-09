@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_07_145903) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_08_061022) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -57,11 +57,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_07_145903) do
   create_table "study_materials", force: :cascade do |t|
     t.string "title"
     t.text "description"
-    t.text "file_data"
     t.text "tags"
     t.bigint "group_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "file"
     t.index ["group_id"], name: "index_study_materials_on_group_id"
   end
 

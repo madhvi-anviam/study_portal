@@ -1,29 +1,38 @@
-<h1>Study Materials</h1>
+
+<h1 class="mb-4">Study Materials</h1>
+
 
 <% if current_user.admin? %>
-  <p><%= link_to 'Admin Dashboard', admin_dashboard_path, class: 'btn btn-primary' %></p>
+  <p><%= link_to 'Admin Dashboard', admin_dashboard_path, class: 'btn btn-primary mb-4' %></p>
 <% end %>
 
 <% if @study_materials.any? %>
-  <div class="study-materials-list">
+  <div class="row row-cols-1 row-cols-md-2 g-4">
     <% @study_materials.each do |material| %>
-      <div class="study-material-card">
-        <h3><%= link_to material.title, study_material_path(material) %></h3>
-        <p><%= truncate(material.description, length: 100) %></p>
-        <div class="meta">
-          <span class="tags">Tags: <%= material.tag_list.join(', ') %></span>
-          <span class="group">Group: <%= material.group.name %></span>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <%= link_to material.title, study_material_path(material), class: "text-decoration-none" %>
+            </h5>
+            <p class="card-text"><%= truncate(material.description, length: 100) %></p>
+            <p class="mb-1"><strong>Tags:</strong> <%= material.tag_list.join(', ') %></p>
+            <p class="mb-2"><strong>Group:</strong> <%= material.group.name %></p>
+            <% if material.file? %>
+              <%= link_to 'Download PDF', material.file.url, target: "_blank", class: "btn btn-outline-success btn-sm" %>
+            <% end %>
+          </div>
         </div>
       </div>
     <% end %>
   </div>
 <% else %>
-  <div class="alert alert-info">
+  <div class="alert alert-info mt-4">
     <% if current_user.admin? %>
       <% if Group.any? %>
         No study materials found. <%= link_to 'Create one now', new_admin_group_study_material_path(Group.first) %>
       <% else %>
-        <%= link_to 'Create your first group', new_admin_group_path %> to add study materials
+        <%= link_to 'Create your first group', new_admin_group_path %> to add study materials.
       <% end %>
     <% else %>
       No study materials available for your groups yet.

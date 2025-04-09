@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
+
+    
     
     resources :groups do
       resources :students, only: [:index, :create, :destroy]
